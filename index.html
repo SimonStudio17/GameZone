@@ -1,176 +1,145 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101522">
-  <title>GameZone | SimonStudio17</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GameZone by SimonStudio17 - miejsce z grami przeglądarkowymi.">
+    <title>GameZone by SimonStudio17</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-  <header class="topbar">
-    <a class="brand" href="./">
-      <span class="brand-mark">G</span>
-      <span>GameZone<small>by SimonStudio17</small></span>
-    </a>
-
-    <nav>
-      <a class="active" href="./">Gry</a>
-      <a href="#about">O projekcie</a>
-    </nav>
-  </header>
-
-  <main>
-
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">SIMONSTUDIO17 ARCADE</p>
-
-        <h1>Znajdź swoją<br><span>następną grę.</span></h1>
-
-        <p class="hero-text">
-          Witaj w GameZone — miejscu z grami tworzonymi przez
-          SimonStudio17. Wybierz grę i zacznij zabawę!
-        </p>
-
-        <a class="primary-button" href="#games">
-          Przeglądaj gry <span aria-hidden="true">→</span>
+    <header class="topbar">
+        <a href="./" class="brand">
+            <span class="brand-icon">🎮</span>
+            <span>GameZone</span>
         </a>
-      </div>
 
-      <div class="hero-art" aria-hidden="true">
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
-        <div class="pixel-card">🎮</div>
-        <div class="spark spark-one">✦</div>
-        <div class="spark spark-two">✧</div>
-      </div>
-    </section>
+        <nav>
+            <a href="#games">Gry</a>
+            <a href="#about">O projekcie</a>
+        </nav>
+    </header>
 
-    <section class="games-section" id="games">
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <span class="hero-label">GAMEZONE BY SIMONSTUDIO17</span>
+                <h1>Znajdź swoją<br>następną grę.</h1>
+                <p>Odkrywaj gry, baw się i bij własne rekordy!</p>
+                <a href="#games" class="hero-button">Zobacz gry <span>→</span></a>
+            </div>
+        </section>
 
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">BIBLIOTEKA</p>
-          <h2>Wybierz grę</h2>
-        </div>
-
-        <label class="search">
-          <span aria-hidden="true">⌕</span>
-          <input
-            id="game-search"
-            type="search"
-            placeholder="Szukaj gry..."
-            aria-label="Szukaj gry"
-          >
-        </label>
-      </div>
-
-      <div class="game-grid" id="game-grid">
-
-        <!-- SNAKE -->
-        <article class="game-card" data-name="snake wąż zręcznościowa">
-          <a class="game-link" href="games/snake.html">
-            <div class="game-art snake-art">
-              <span>🐍</span>
-              <i>●</i>
-              <i>●</i>
-              <i>●</i>
+        <section class="games-section" id="games">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">KOLEKCJA GIER</span>
+                    <h2>Wszystkie gry</h2>
+                    <p>Wybierz grę i rozpocznij zabawę.</p>
+                </div>
             </div>
 
-            <div class="game-info">
-              <div>
-                <h3>Snake</h3>
-                <p>Klasyczna gra zręcznościowa</p>
-              </div>
-
-              <span class="play-icon">▶</span>
-            </div>
-          </a>
-        </article>
-
-        <!-- 2048 -->
-        <article class="game-card" data-name="2048 liczby logiczna">
-          <a class="game-link" href="games/2048.html">
-            <div class="game-art">
-              <span>🔢</span>
+            <div class="search-box">
+                <span>🔎</span>
+                <input
+                    type="text"
+                    id="game-search"
+                    placeholder="Szukaj gry..."
+                    autocomplete="off"
+                >
             </div>
 
-            <div class="game-info">
-              <div>
-                <h3>2048</h3>
-                <p>Gra logiczna z liczbami</p>
-              </div>
+            <div class="game-grid" id="game-grid">
 
-              <span class="play-icon">▶</span>
+                <!-- SNAKE -->
+                <article class="game-card" data-name="snake wąż">
+                    <a class="game-link" href="games/snake.html">
+                        <div class="game-art snake-art">
+                            <span>🐍</span>
+                        </div>
+                        <div class="game-info">
+                            <div>
+                                <h3>Snake</h3>
+                                <p>Klasyczna gra z wężem</p>
+                            </div>
+                            <span class="play-icon">▶</span>
+                        </div>
+                    </a>
+                </article>
+
+                <!-- 2048 -->
+                <article class="game-card" data-name="2048 liczby puzzle">
+                    <a class="game-link" href="games/2048.html">
+                        <div class="game-art game-2048-art">
+                            <span>2048</span>
+                        </div>
+                        <div class="game-info">
+                            <div>
+                                <h3>2048</h3>
+                                <p>Połącz liczby i osiągnij 2048</p>
+                            </div>
+                            <span class="play-icon">▶</span>
+                        </div>
+                    </a>
+                </article>
+
+                <!-- MEMORY -->
+                <article class="game-card" data-name="memory pamięć">
+                    <a class="game-link" href="games/memory.html">
+                        <div class="game-art memory-art">
+                            <span>🧠</span>
+                        </div>
+                        <div class="game-info">
+                            <div>
+                                <h3>Memory</h3>
+                                <p>Gra pamięciowa</p>
+                            </div>
+                            <span class="play-icon">▶</span>
+                        </div>
+                    </a>
+                </article>
+
+                <!-- BRICK BREAKER -->
+                <article class="game-card coming-soon" data-name="brick breaker klocki">
+                    <div class="game-art brick-art">
+                        <span>🧱</span>
+                    </div>
+                    <div class="game-info">
+                        <div>
+                            <h3>Brick Breaker</h3>
+                            <p>Wkrótce</p>
+                        </div>
+                        <span class="soon-label">SOON</span>
+                    </div>
+                </article>
+
             </div>
-          </a>
-        </article>
 
-        <!-- MEMORY -->
-        <article class="game-card coming-soon" data-name="memory pamięć">
-          <div class="game-art memory-art">
-            <span>🧠</span>
-          </div>
+            <p id="no-results" class="no-results" style="display: none;">
+                Nie znaleziono żadnej gry.
+            </p>
+        </section>
 
-          <div class="game-info">
-            <div>
-              <h3>Memory</h3>
-              <p>Wkrótce</p>
+        <section class="about-section" id="about">
+            <div class="about-content">
+                <span class="section-label">O PROJEKCIE</span>
+                <h2>Witaj w GameZone!</h2>
+                <p>
+                    GameZone to miejsce, w którym znajdziesz gry przeglądarkowe
+                    stworzone przez SimonStudio17. Wszystkie gry możesz uruchomić
+                    bezpośrednio na stronie.
+                </p>
             </div>
+        </section>
+    </main>
 
-            <span class="soon-label">SOON</span>
-          </div>
-        </article>
+    <footer class="footer">
+        <p>© 2026 GameZone by SimonStudio17</p>
+        <p>Created by SimonStudio17</p>
+    </footer>
 
-        <!-- BRICK BREAKER -->
-        <article class="game-card coming-soon" data-name="brick breaker">
-          <div class="game-art brick-art">
-            <span>🧱</span>
-          </div>
-
-          <div class="game-info">
-            <div>
-              <h3>Brick Breaker</h3>
-              <p>Wkrótce</p>
-            </div>
-
-            <span class="soon-label">SOON</span>
-          </div>
-        </article>
-
-      </div>
-
-      <p class="empty-state" id="empty-state" hidden>
-        Nie znaleziono gry o takiej nazwie.
-      </p>
-
-    </section>
-
-    <section class="about" id="about">
-      <div>
-        <p class="eyebrow">O GAMEZONE</p>
-        <h2>Gry stworzone z pasją.</h2>
-      </div>
-
-      <p>
-        GameZone to autorski portal SimonStudio17.
-        Kolejne gry będą dodawane stopniowo —
-        każda z własnym adresem i stroną.
-      </p>
-    </section>
-
-  </main>
-
-  <footer>
-    <span>© <span id="year"></span> SimonStudio17</span>
-    <span>GameZone · Play something fun</span>
-  </footer>
-
-  <script src="script.js"></script>
-
+    <script src="script.js"></script>
 </body>
 </html>
