@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101522">
+<title>Memory | GameZone</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:28px 16px;background:#101522;color:#f4f6fb;font-family:Arial,sans-serif;display:grid;place-items:center}.wrap{width:min(94vw,620px)}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h1{font-size:clamp(36px,8vw,50px);margin:0;color:#9eb8ff}.stats{display:flex;gap:8px}.stat{background:#202a3c;padding:9px 14px;border-radius:10px;text-align:center;min-width:78px}.stat small{display:block;color:#aab5c9;font-size:11px}.stat strong{font-size:20px}p{color:#aab5c9;line-height:1.5}.toolbar{display:flex;gap:10px;margin:16px 0}button{border:0;border-radius:10px;padding:12px 17px;background:#9eb8ff;color:#111a29;font-weight:700;cursor:pointer;font-size:14px}button:hover{filter:brightness(1.08)}.toolbar button{flex:1}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.card{aspect-ratio:1;border:0;border-radius:13px;background:#26344b;color:white;font-size:clamp(27px,7vw,46px);display:grid;place-items:center;cursor:pointer;transition:transform .15s,background .15s;box-shadow:0 4px 0 #182234}.card:hover{filter:brightness(1.12)}.card.flipped,.card.matched{background:#e8efff;color:#17233a;transform:translateY(-2px)}.card.matched{background:#a9e7ce;cursor:default}.card:disabled{opacity:1}.message{min-height:28px;text-align:center;color:#9fe2c5;font-weight:bold;margin:16px 0}.back{color:#aab5c9;text-decoration:none}.back:hover{color:white}@media(max-width:390px){.grid{gap:7px}.card{border-radius:9px}.stats{width:100%}.stat{flex:1}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header><h1>🧠 Memory</h1><div class="stats"><div class="stat"><small>RUCHY</small><strong id="moves">0</strong></div><div class="stat"><small>CZAS</small><strong id="time">00:00</strong></div></div></header>
+<p>Odkrywaj po dwie karty i znajdź wszystkie pasujące pary. Zapamiętaj, gdzie ukryły się obrazki!</p>
+<div class="toolbar"><button id="newGame">Nowa gra</button><button id="restart">Zacznij od nowa</button></div>
+<div class="grid" id="grid" aria-label="Plansza Memory"></div>
+<div class="message" id="message" aria-live="polite"></div>
+<a class="back" href="../">← Powrót do GameZone</a>
+</main>
+<script>
+const symbols=['🐱','🐶','🦊','🐸','🐼','🦁','🐵','🐧'];
+const grid=document.getElementById('grid'),movesEl=document.getElementById('moves'),timeEl=document.getElementById('time'),message=document.getElementById('message');
+let first=null,second=null,lock=false,moves=0,matches=0,seconds=0,clock=null;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function formatTime(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function startClock(){if(clock)return;clock=setInterval(()=>{seconds++;timeEl.textContent=formatTime(seconds)},1000)}
+function newGame(){clearInterval(clock);clock=null;first=null;second=null;lock=false;moves=0;matches=0;seconds=0;movesEl.textContent='0';timeEl.textContent='00:00';message.textContent='';grid.innerHTML='';
+shuffle([...symbols,...symbols]).forEach((symbol,index)=>{const card=document.createElement('button');card.className='card';card.type='button';card.textContent='?';card.dataset.symbol=symbol;card.setAttribute('aria-label','Zakryta karta '+(index+1));card.addEventListener('click',()=>flip(card));grid.appendChild(card)})}
+function flip(card){if(lock||card.classList.contains('flipped')||card.classList.contains('matched'))return;startClock();card.classList.add('flipped');card.textContent=card.dataset.symbol;card.setAttribute('aria-label','Karta '+card.dataset.symbol);
+if(!first){first=card;return}second=card;moves++;movesEl.textContent=moves;
+if(first.dataset.symbol===second.dataset.symbol){first.classList.add('matched');second.classList.add('matched');first.disabled=true;second.disabled=true;first=null;second=null;matches++;if(matches===symbols.length){clearInterval(clock);clock=null;message.textContent='🎉 Brawo! Wszystkie pary znalezione w '+moves+' ruchach i czasie '+formatTime(seconds)+'.'} }
+else{lock=true;setTimeout(()=>{[first,second].forEach(c=>{c.classList.remove('flipped');c.textContent='?';c.setAttribute('aria-label','Zakryta karta')});first=null;second=null;lock=false},850)}}
+document.getElementById('newGame').addEventListener('click',newGame);document.getElementById('restart').addEventListener('click',newGame);newGame();
+</script>
+</body>
+</html>
