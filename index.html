@@ -1,0 +1,176 @@
+
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101522">
+  <title>GameZone | SimonStudio17</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="./">
+      <span class="brand-mark">G</span>
+      <span>GameZone<small>by SimonStudio17</small></span>
+    </a>
+
+    <nav>
+      <a class="active" href="./">Gry</a>
+      <a href="#about">O projekcie</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">SIMONSTUDIO17 ARCADE</p>
+
+        <h1>Znajdź swoją<br><span>następną grę.</span></h1>
+
+        <p class="hero-text">
+          Witaj w GameZone — miejscu z grami tworzonymi przez
+          SimonStudio17. Wybierz grę i zacznij zabawę!
+        </p>
+
+        <a class="primary-button" href="#games">
+          Przeglądaj gry <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="pixel-card">🎮</div>
+        <div class="spark spark-one">✦</div>
+        <div class="spark spark-two">✧</div>
+      </div>
+    </section>
+
+    <section class="games-section" id="games">
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">BIBLIOTEKA</p>
+          <h2>Wybierz grę</h2>
+        </div>
+
+        <label class="search">
+          <span aria-hidden="true">⌕</span>
+          <input
+            id="game-search"
+            type="search"
+            placeholder="Szukaj gry..."
+            aria-label="Szukaj gry"
+          >
+        </label>
+      </div>
+
+      <div class="game-grid" id="game-grid">
+
+        <!-- SNAKE -->
+        <article class="game-card" data-name="snake wąż zręcznościowa">
+          <a class="game-link" href="games/snake/">
+            <div class="game-art snake-art">
+              <span>🐍</span>
+              <i>●</i>
+              <i>●</i>
+              <i>●</i>
+            </div>
+
+            <div class="game-info">
+              <div>
+                <h3>Snake</h3>
+                <p>Klasyczna gra zręcznościowa</p>
+              </div>
+
+              <span class="play-icon">▶</span>
+            </div>
+          </a>
+        </article>
+
+        <!-- 2048 -->
+        <article class="game-card" data-name="2048 liczby logiczna">
+          <a class="game-link" href="games/2048/">
+            <div class="game-art">
+              <span>🔢</span>
+            </div>
+
+            <div class="game-info">
+              <div>
+                <h3>2048</h3>
+                <p>Gra logiczna z liczbami</p>
+              </div>
+
+              <span class="play-icon">▶</span>
+            </div>
+          </a>
+        </article>
+
+        <!-- MEMORY -->
+        <article class="game-card coming-soon" data-name="memory pamięć">
+          <div class="game-art memory-art">
+            <span>🧠</span>
+          </div>
+
+          <div class="game-info">
+            <div>
+              <h3>Memory</h3>
+              <p>Wkrótce</p>
+            </div>
+
+            <span class="soon-label">SOON</span>
+          </div>
+        </article>
+
+        <!-- BRICK BREAKER -->
+        <article class="game-card coming-soon" data-name="brick breaker">
+          <div class="game-art brick-art">
+            <span>🧱</span>
+          </div>
+
+          <div class="game-info">
+            <div>
+              <h3>Brick Breaker</h3>
+              <p>Wkrótce</p>
+            </div>
+
+            <span class="soon-label">SOON</span>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="empty-state" id="empty-state" hidden>
+        Nie znaleziono gry o takiej nazwie.
+      </p>
+
+    </section>
+
+    <section class="about" id="about">
+      <div>
+        <p class="eyebrow">O GAMEZONE</p>
+        <h2>Gry stworzone z pasją.</h2>
+      </div>
+
+      <p>
+        GameZone to autorski portal SimonStudio17.
+        Kolejne gry będą dodawane stopniowo —
+        każda z własnym adresem i stroną.
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>© <span id="year"></span> SimonStudio17</span>
+    <span>GameZone · Play something fun</span>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
